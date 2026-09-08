@@ -1,0 +1,9 @@
+{
+  "short_name": "Zerodha",
+  "name": "Zerodha - Online stock trading",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#387ED1",
+  "background_color": "#ffffff"
+}

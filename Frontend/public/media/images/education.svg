@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#FFF6E5" rx="16"/>
+  <rect x="120" y="90" width="160" height="110" rx="6" fill="#F7A600"/>
+  <rect x="140" y="110" width="120" height="10" rx="3" fill="#fff"/>
+  <rect x="140" y="130" width="120" height="10" rx="3" fill="#fff"/>
+  <rect x="140" y="150" width="80" height="10" rx="3" fill="#fff"/>
+  <text x="200" y="235" font-family="Arial, sans-serif" font-size="16" fill="#F7A600" text-anchor="middle">Learn & Grow</text>
+</svg>

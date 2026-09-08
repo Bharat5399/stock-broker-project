@@ -1,0 +1,32 @@
+# Node modules — sabhi folders ke liye
+node_modules/
+Backend/node_modules/
+Frontend/node_modules/
+dashboard/node_modules/
+
+# Environment variables
+.env
+.env.local
+Backend/.env
+Frontend/.env
+dashboard/.env
+
+# Build files
+dist/
+build/
+Frontend/dist/
+Frontend/build/
+dashboard/dist/
+dashboard/build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
