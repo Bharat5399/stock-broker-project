@@ -7,7 +7,7 @@ const cors = require("cors");
 // const cors = require("cors");
 const { HoldingsModel } = require("./model/HoldingsModel");
  const { PositionsModel } = require("./model/PositionsModel");
- const { OrdersModel } = require("./model/OrdersModel");
+  const { OrdersModel } = require("./model/OrdersModel");
 
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
@@ -217,9 +217,9 @@ app.post("/newOrder", async (req, res) => {
  mode: req.body.mode,
 });
 
-  newOrder.save();
+   newOrder.save();
 
-res.send("Order saved!");
+  res.send("Order saved!");
 });
 
 app.listen(PORT, () => {
