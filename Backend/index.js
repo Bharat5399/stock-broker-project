@@ -14,7 +14,16 @@ const uri = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors());
+app.use(
+	cors({
+		origin: [
+			"http://localhost:3000",
+			"https://stock-broker-project-frontend-nine.vercel.app",
+			"https://stock-broker-project-bharat.vercel.app",
+		],
+		credentials: true,
+	})
+);
 app.use(bodyParser.json());
 
 // Seed route — visit hsttp://localhost:3002/addHoldings ONCE to populate sample data
