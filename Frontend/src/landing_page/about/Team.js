@@ -4,7 +4,7 @@ import React from "react";
 const FOUNDER = {
   name: "Bharat",
   role: "Creator and full-stack developer",
-  photo: "/brand/art/bharat.jpg",
+  photo: "/brand/art/Bharat photo (1)",
   bio: "Bharat designed and built Axovest end to end: the React landing site and dashboard, the Express API, the MongoDB data model and the secure login system. He is an aspiring full-stack developer who enjoys turning real-world products into clean, working software.",
   links: [
     { label: "GitHub", url: "https://github.com/Bharat5399" },
