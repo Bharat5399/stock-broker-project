@@ -2,6 +2,7 @@
 const mongoose = require("mongoose");
 const config = require("./config");
 const app = require("./app");
+const { matchPendingOrders } = require("./services/limitOrders");
 
 async function startServer() {
   try {
@@ -14,9 +15,15 @@ async function startServer() {
       console.log(`Axovest API listening on port ${config.PORT} (${config.NODE_ENV})`);
     });
 
+    // Fill pending limit orders whose price has been reached.
+    const matcher = setInterval(() => {
+      matchPendingOrders().catch((error) => console.error("Matcher error:", error.message));
+    }, config.MATCH_INTERVAL_MS);
+
     // Shut down cleanly (Ctrl+C, or the host restarting the app)
     const shutdown = (signal) => {
       console.log(`${signal} received, shutting down...`);
+      clearInterval(matcher);
       server.close(async () => {
         await mongoose.connection.close();
         process.exit(0);
