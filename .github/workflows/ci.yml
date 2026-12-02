@@ -25,7 +25,7 @@ jobs:
       - run: npm test
 
   build:
-    name: Build ${{ matrix.app }}
+    name: Test and build ${{ matrix.app }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -34,7 +34,7 @@ jobs:
       run:
         working-directory: ${{ matrix.app }}
     env:
-      CI: true # warnings fail the build, keeping the code clean
+      CI: true # warnings fail the build, and tests run once instead of watching
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,4 +43,5 @@ jobs:
           cache: npm
           cache-dependency-path: ${{ matrix.app }}/package-lock.json
       - run: npm ci
+      - run: npm test
       - run: npm run build
