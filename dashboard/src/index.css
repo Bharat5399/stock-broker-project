@@ -869,3 +869,12 @@ hr {
   font-size: 0.8rem;
   color: rgb(150, 150, 150);
 }
+
+.cancel-order {
+  margin-left: 8px;
+  border: 1px solid rgb(221, 221, 221);
+  background: #fff;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
