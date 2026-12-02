@@ -3,12 +3,14 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const swaggerUi = require("swagger-ui-express");
 
 const config = require("./config");
-const { securityHeaders } = require("./middleware/security");
+const { securityHeaders, docsSecurityHeaders } = require("./middleware/security");
 const { requestLogger } = require("./middleware/requestLogger");
 const { generalLimiter, marketLimiter } = require("./middleware/rateLimit");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
+const { openApiSpec } = require("./docs");
 
 const authRoutes = require("./routes/auth");
 const portfolioRoutes = require("./routes/portfolio");
@@ -37,6 +39,10 @@ const health = (req, res) =>
   });
 app.get("/", health);
 app.get("/health", health);
+
+// API documentation: Swagger UI at /api-docs, the raw spec at /api-docs.json
+app.get("/api-docs.json", (req, res) => res.json(openApiSpec));
+app.use("/api-docs", docsSecurityHeaders, swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
 // Prices are polled every few seconds, so they get their own, higher limit
 app.use("/api/market", marketLimiter, marketRoutes);

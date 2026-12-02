@@ -19,4 +19,14 @@ function securityHeaders(req, res, next) {
   next();
 }
 
-module.exports = { securityHeaders };
+// Swagger UI (/api-docs) is a small web page, so unlike the JSON API it must be
+// allowed to load its own scripts, styles and images.
+function docsSecurityHeaders(req, res, next) {
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:",
+  );
+  next();
+}
+
+module.exports = { securityHeaders, docsSecurityHeaders };
