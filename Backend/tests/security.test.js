@@ -7,7 +7,10 @@ const { errorHandler } = require("../middleware/errorHandler");
 const AppError = require("../utils/AppError");
 
 let server, base;
-test.before(() => { server = app.listen(0); base = `http://127.0.0.1:${server.address().port}`; });
+test.before(() => {
+  server = app.listen(0);
+  base = `http://127.0.0.1:${server.address().port}`;
+});
 test.after(() => server.close());
 
 test("health check works without a login", async () => {
@@ -33,7 +36,9 @@ test("unknown routes return a JSON 404", async () => {
 
 test("malformed JSON returns 400, not a crash", async () => {
   const res = await fetch(base + "/api/auth/login", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: "{not json",
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: "{not json",
   });
   assert.equal(res.status, 400);
   assert.match((await res.json()).message, /Invalid JSON/);
@@ -41,7 +46,8 @@ test("malformed JSON returns 400, not a crash", async () => {
 
 test("oversized request bodies are rejected with 413", async () => {
   const res = await fetch(base + "/api/auth/login", {
-    method: "POST", headers: { "Content-Type": "application/json" },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email: "a@b.co", password: "x".repeat(20000) }),
   });
   assert.equal(res.status, 413);
@@ -49,8 +55,12 @@ test("oversized request bodies are rejected with 413", async () => {
 
 test("error handler: AppError keeps its message, unexpected errors are hidden", async () => {
   const mini = express();
-  mini.get("/known", () => { throw new AppError("Nope, that is not allowed.", 403); });
-  mini.get("/boom", async () => { throw new Error("secret database password is hunter2"); });
+  mini.get("/known", () => {
+    throw new AppError("Nope, that is not allowed.", 403);
+  });
+  mini.get("/boom", async () => {
+    throw new Error("secret database password is hunter2");
+  });
   mini.use(errorHandler);
   const s = mini.listen(0);
   const b = `http://127.0.0.1:${s.address().port}`;
@@ -63,5 +73,7 @@ test("error handler: AppError keeps its message, unexpected errors are hidden", 
     assert.equal(boom.status, 500);
     const text = JSON.stringify(await boom.json());
     assert.ok(!text.includes("hunter2"), "internal details must never leak");
-  } finally { s.close(); }
+  } finally {
+    s.close();
+  }
 });

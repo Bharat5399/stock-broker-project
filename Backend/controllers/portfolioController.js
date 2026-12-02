@@ -6,9 +6,7 @@ const { enrichHolding, startOfTodayIST, computePositions } = require("../service
 // GET /api/holdings -> holdings with live price and P&L
 exports.getHoldings = async (req, res) => {
   const holdings = await HoldingsModel.find({ userId: req.userId });
-  const rows = holdings
-    .filter((h) => h.qty > 0)
-    .map((h) => enrichHolding(h, getQuote(h.name)));
+  const rows = holdings.filter((h) => h.qty > 0).map((h) => enrichHolding(h, getQuote(h.name)));
   res.status(200).json(rows);
 };
 

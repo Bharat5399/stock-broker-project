@@ -9,7 +9,7 @@ const HoldingsSchema = new Schema(
     qty: { type: Number, required: true, min: 0 },
     avg: { type: Number, required: true, min: 0 },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 HoldingsSchema.index({ userId: 1, name: 1 }, { unique: true });

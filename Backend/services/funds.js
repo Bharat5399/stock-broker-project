@@ -7,7 +7,7 @@ const START_FUNDS = config.START_FUNDS;
 async function ensureFunds(userId) {
   await UserModel.updateOne(
     { _id: userId, funds: { $exists: false } },
-    { $set: { funds: START_FUNDS } }
+    { $set: { funds: START_FUNDS } },
   );
 }
 

@@ -61,8 +61,7 @@ function priceAt(symbol, base, now = Date.now()) {
 
   // slow waves: the "trend" of the day (about +/-3.7% at most)
   const slow =
-    Math.sin(now / 2_400_000 + phase) * 0.025 +
-    Math.sin(now / 420_000 + phase * 2) * 0.012;
+    Math.sin(now / 2_400_000 + phase) * 0.025 + Math.sin(now / 420_000 + phase * 2) * 0.012;
 
   // small tick-to-tick noise, smoothly blended between steps (+/-0.3%)
   const bucket = Math.floor(now / STEP_MS);

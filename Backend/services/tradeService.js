@@ -38,7 +38,7 @@ async function addToHolding(userId, name, qty, price) {
     const updated = await HoldingsModel.findOneAndUpdate(
       { _id: existing._id, qty: existing.qty, avg: existing.avg },
       { $set: next },
-      { new: true }
+      { new: true },
     );
     if (updated) return;
   }
@@ -53,12 +53,12 @@ async function buy(userId, name, qty, price) {
   const debited = await UserModel.findOneAndUpdate(
     { _id: userId, funds: { $gte: cost } },
     { $inc: { funds: -cost } },
-    { new: true }
+    { new: true },
   );
   if (!debited) {
     const user = await UserModel.findById(userId);
     throw new AppError(
-      `Insufficient funds. You need ${inr(cost)} but have ${inr(round2(user?.funds ?? 0))}.`
+      `Insufficient funds. You need ${inr(cost)} but have ${inr(round2(user?.funds ?? 0))}.`,
     );
   }
 
@@ -83,7 +83,7 @@ async function sell(userId, name, qty, price) {
     throw new AppError(
       owned === 0
         ? `You don't own any ${name} to sell.`
-        : `You only own ${owned} share${owned === 1 ? "" : "s"} of ${name}.`
+        : `You only own ${owned} share${owned === 1 ? "" : "s"} of ${name}.`,
     );
   }
 
@@ -91,7 +91,7 @@ async function sell(userId, name, qty, price) {
   const before = await HoldingsModel.findOneAndUpdate(
     { _id: holding._id, qty: { $gte: qty } },
     { $inc: { qty: -qty } },
-    { new: false }
+    { new: false },
   );
   if (!before) throw new AppError("Your holdings changed, please try again.", 409);
 
@@ -100,7 +100,7 @@ async function sell(userId, name, qty, price) {
     credited = await UserModel.findOneAndUpdate(
       { _id: userId },
       { $inc: { funds: proceeds } },
-      { new: true }
+      { new: true },
     );
   } catch (error) {
     await HoldingsModel.updateOne({ _id: before._id }, { $inc: { qty } }); // put shares back
@@ -112,7 +112,12 @@ async function sell(userId, name, qty, price) {
   }
 
   const order = await OrdersModel.create({
-    userId, name, qty, price, mode: "SELL", total: proceeds,
+    userId,
+    name,
+    qty,
+    price,
+    mode: "SELL",
+    total: proceeds,
     pnl: realizedPnl(before.avg, price, qty),
   });
   return { order, funds: round2(credited.funds) };

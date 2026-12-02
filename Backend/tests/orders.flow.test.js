@@ -16,27 +16,41 @@ const tokenFor = (id) => jwt.sign({ userId: id }, process.env.JWT_SECRET);
 const call = async (method, url, who, body) => {
   const res = await fetch(base + url, {
     method,
-    headers: { "Content-Type": "application/json", ...(who ? { Authorization: "Bearer " + tokenFor(who) } : {}) },
+    headers: {
+      "Content-Type": "application/json",
+      ...(who ? { Authorization: "Bearer " + tokenFor(who) } : {}),
+    },
     body: body ? JSON.stringify(body) : undefined,
   });
   return { status: res.status, body: await res.json() };
 };
-const setTime = (t) => { Date.now = () => t; };
+const setTime = (t) => {
+  Date.now = () => t;
+};
 
 test.before(async () => {
   fakes.UserModel.docs.push(
     { _id: "alice", funds: 100000 },
     { _id: "bob", funds: 100000 },
-    { _id: "legacy" } // an old account created before "funds" existed
+    { _id: "legacy" }, // an old account created before "funds" existed
   );
   server = app.listen(0);
   base = `http://127.0.0.1:${server.address().port}`;
 });
-test.after(() => { Date.now = realNow; server.close(); });
+test.after(() => {
+  Date.now = realNow;
+  server.close();
+});
 
 // ---------- tests ----------
 test("every trading route needs a login", async () => {
-  for (const [m, u] of [["GET", "/api/holdings"], ["GET", "/api/orders"], ["POST", "/api/orders"], ["GET", "/api/account"], ["GET", "/api/market/quotes"]]) {
+  for (const [m, u] of [
+    ["GET", "/api/holdings"],
+    ["GET", "/api/orders"],
+    ["POST", "/api/orders"],
+    ["GET", "/api/account"],
+    ["GET", "/api/market/quotes"],
+  ]) {
     assert.equal((await call(m, u, null)).status, 401, `${m} ${u}`);
   }
 });
@@ -50,13 +64,19 @@ test("rejects bad orders", async () => {
     { name: "INFY", qty: 999999, mode: "BUY" },
     { name: "INFY", qty: 1, mode: "HOLD" },
   ];
-  for (const b of bad) assert.equal((await call("POST", "/api/orders", "alice", b)).status, 400, JSON.stringify(b));
+  for (const b of bad)
+    assert.equal((await call("POST", "/api/orders", "alice", b)).status, 400, JSON.stringify(b));
 });
 
 test("BUY takes cash and creates a holding at the server price", async () => {
   setTime(T0);
   const p1 = market.getQuote("INFY", T0).price;
-  const r = await call("POST", "/api/orders", "alice", { name: "INFY", qty: 10, mode: "BUY", price: 1 }); // client price is ignored
+  const r = await call("POST", "/api/orders", "alice", {
+    name: "INFY",
+    qty: 10,
+    mode: "BUY",
+    price: 1,
+  }); // client price is ignored
   assert.equal(r.status, 201);
   assert.equal(r.body.order.price, p1);
   assert.equal(r.body.funds, market.round2(100000 - p1 * 10));

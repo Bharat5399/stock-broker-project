@@ -14,7 +14,9 @@ test("prices are deterministic and stay near the base price", () => {
 
 test("prices actually move over time", () => {
   const t = Date.UTC(2026, 11, 1, 6, 0, 0);
-  const prices = new Set([0, 5, 60, 600, 3600].map((s) => market.getQuote("INFY", t + s * 1000).price));
+  const prices = new Set(
+    [0, 5, 60, 600, 3600].map((s) => market.getQuote("INFY", t + s * 1000).price),
+  );
   assert.ok(prices.size >= 3);
 });
 
@@ -37,7 +39,10 @@ test("realizedPnl", () => {
 });
 
 test("enrichHolding + totalsOf", () => {
-  const row = pf.enrichHolding({ _id: "1", name: "X", qty: 10, avg: 100 }, { price: 110, changePercent: 1.5 });
+  const row = pf.enrichHolding(
+    { _id: "1", name: "X", qty: 10, avg: 100 },
+    { price: 110, changePercent: 1.5 },
+  );
   assert.equal(row.invested, 1000);
   assert.equal(row.currentValue, 1100);
   assert.equal(row.pnl, 100);

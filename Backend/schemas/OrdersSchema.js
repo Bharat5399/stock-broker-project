@@ -10,7 +10,7 @@ const OrdersSchema = new Schema(
     total: { type: Number, required: true, min: 0 }, // qty x price
     pnl: { type: Number }, // realised profit/loss (SELL orders only)
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = { OrdersSchema };

@@ -44,7 +44,7 @@ exports.addFunds = async (req, res) => {
   const user = await UserModel.findOneAndUpdate(
     { _id: req.userId, funds: { $lte: config.MAX_TOTAL_FUNDS - amount } },
     { $inc: { funds: amount } },
-    { new: true }
+    { new: true },
   );
   if (!user) throw new AppError("Balance limit reached for this demo account.");
   res.status(200).json({ message: "Funds added", funds: round2(user.funds) });

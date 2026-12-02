@@ -28,8 +28,12 @@ function makeModel({ unique = [] } = {}) {
 
   // Query result that can be awaited, and also supports .select() like Mongoose
   const query = (get) => ({
-    select() { return this; },
-    then(res, rej) { return Promise.resolve(get()).then(res, rej); },
+    select() {
+      return this;
+    },
+    then(res, rej) {
+      return Promise.resolve(get()).then(res, rej);
+    },
   });
 
   return {
@@ -44,7 +48,9 @@ function makeModel({ unique = [] } = {}) {
           out = [...out].sort((a, b) => (a[k] > b[k] ? 1 : -1) * dir);
           return this;
         },
-        then(res, rej) { return Promise.resolve(out).then(res, rej); },
+        then(res, rej) {
+          return Promise.resolve(out).then(res, rej);
+        },
       };
     },
     async create(doc) {
@@ -66,8 +72,14 @@ function makeModel({ unique = [] } = {}) {
       apply(d, u);
       return opts.new ? { ...d } : before;
     },
-    async updateOne(q, u) { const d = docs.find((x) => matches(x, q)); if (d) apply(d, u); },
-    async deleteOne(q) { const i = docs.findIndex((x) => matches(x, q)); if (i >= 0) docs.splice(i, 1); },
+    async updateOne(q, u) {
+      const d = docs.find((x) => matches(x, q));
+      if (d) apply(d, u);
+    },
+    async deleteOne(q) {
+      const i = docs.findIndex((x) => matches(x, q));
+      if (i >= 0) docs.splice(i, 1);
+    },
   };
 }
 

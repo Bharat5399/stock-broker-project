@@ -18,9 +18,13 @@ exports.register = async (req, res) => {
   const { username, email, password } = req.body || {};
 
   if (
-    typeof username !== "string" || !username.trim() ||
-    typeof email !== "string" || !EMAIL_REGEX.test(email.trim()) ||
-    typeof password !== "string" || password.length < 8 || password.length > 72
+    typeof username !== "string" ||
+    !username.trim() ||
+    typeof email !== "string" ||
+    !EMAIL_REGEX.test(email.trim()) ||
+    typeof password !== "string" ||
+    password.length < 8 ||
+    password.length > 72
   ) {
     throw new AppError("Enter a username, valid email, and password of 8–72 characters.");
   }
@@ -48,8 +52,11 @@ exports.login = async (req, res) => {
   const { email, password } = req.body || {};
 
   if (
-    typeof email !== "string" || !EMAIL_REGEX.test(email.trim()) ||
-    typeof password !== "string" || password.length === 0 || password.length > 72
+    typeof email !== "string" ||
+    !EMAIL_REGEX.test(email.trim()) ||
+    typeof password !== "string" ||
+    password.length === 0 ||
+    password.length > 72
   ) {
     throw new AppError("Enter a valid email and password.");
   }

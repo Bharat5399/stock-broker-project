@@ -2,11 +2,7 @@ require("dotenv").config();
 
 const NODE_ENV = process.env.NODE_ENV || "development";
 
-const DEFAULT_ORIGINS = [
-  "http://localhost:3000",
-  "http://localhost:3001",
-  "http://localhost:5173",
-];
+const DEFAULT_ORIGINS = ["http://localhost:3000", "http://localhost:3001", "http://localhost:5173"];
 
 // "1" -> trust one proxy hop (Render, Railway, Heroku...). Needed so rate
 // limiting sees the real visitor IP instead of the proxy's.
