@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, goToDashboard, getErrorMessage } from "../../utils/api";
+import { api, goToDashboard, getErrorMessage, wakeUpServer } from "../../utils/api";
 import { useSlowNotice } from "../../utils/useSlowNotice";
 
 function Login() {
@@ -8,6 +8,10 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const slow = useSlowNotice(loading);
+
+  useEffect(() => {
+    wakeUpServer();
+  }, []);
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });

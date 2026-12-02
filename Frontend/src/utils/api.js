@@ -27,3 +27,9 @@ export function getErrorMessage(error) {
       : "Something went wrong. Please try again.")
   );
 }
+
+// The free API host sleeps when idle. Calling /health as soon as the login or
+// signup page opens starts waking it up while the user is still typing.
+export function wakeUpServer() {
+  api.get("/health").catch(() => {});
+}
