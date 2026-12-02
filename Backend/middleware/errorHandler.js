@@ -10,7 +10,6 @@ function notFound(req, res) {
  * Express 5 sends errors thrown inside async controllers here automatically.
  * Details are logged on the server, never leaked to the client.
  */
-// eslint-disable-next-line no-unused-vars
 function errorHandler(err, req, res, next) {
   if (res.headersSent) return next(err);
 

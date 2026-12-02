@@ -20,7 +20,7 @@ function requireAuth(req, res, next) {
   try {
     const payload = jwt.verify(token, config.JWT_SECRET, { algorithms: ["HS256"] });
     req.userId = payload.userId;
-  } catch (error) {
+  } catch {
     throw new AppError("Session expired. Please log in again.", 401);
   }
   next();
