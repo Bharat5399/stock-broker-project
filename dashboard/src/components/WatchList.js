@@ -3,6 +3,7 @@ import React, { useState, useContext, useEffect } from "react";
 import GeneralContext from "./GeneralContext";
 import { api } from "../utils/api";
 import { formatMoney, formatPercent } from "../utils/format";
+import { addToHistory } from "../utils/priceHistory";
 
 import { Tooltip, Grow } from "@mui/material";
 
@@ -14,6 +15,7 @@ import {
 } from "@mui/icons-material";
 
 import { DoughnutChart } from "./DoughnoutChart";
+import PriceChart from "./PriceChart";
 
 const COLORS = [
   "255, 99, 132",
@@ -27,6 +29,8 @@ const COLORS = [
 const WatchList = () => {
   const [quotes, setQuotes] = useState([]);
   const [search, setSearch] = useState("");
+  const [history, setHistory] = useState({}); // symbol -> [{ time, price }]
+  const [chartSymbol, setChartSymbol] = useState(null);
 
   // Live prices: refresh every 3 seconds.
   useEffect(() => {
@@ -34,7 +38,12 @@ const WatchList = () => {
     const load = () =>
       api
         .get("/api/market/quotes")
-        .then((res) => alive && setQuotes(res.data))
+        .then((res) => {
+          if (!alive) return;
+          const time = new Date().toLocaleTimeString("en-IN", { hour12: false });
+          setQuotes(res.data);
+          setHistory((old) => addToHistory(old, res.data, time));
+        })
         .catch(() => {});
     load();
     const timer = setInterval(load, 3000);
@@ -76,9 +85,17 @@ const WatchList = () => {
         <span className="counts"> {visible.length} / 50</span>
       </div>
 
+      {chartSymbol && (
+        <PriceChart
+          symbol={chartSymbol}
+          points={history[chartSymbol] || []}
+          onClose={() => setChartSymbol(null)}
+        />
+      )}
+
       <ul className="list">
         {visible.map((stock) => (
-          <WatchListItem stock={stock} key={stock.symbol} />
+          <WatchListItem stock={stock} key={stock.symbol} onShowChart={setChartSymbol} />
         ))}
       </ul>
 
@@ -89,7 +106,7 @@ const WatchList = () => {
 
 export default WatchList;
 
-const WatchListItem = ({ stock }) => {
+const WatchListItem = ({ stock, onShowChart }) => {
   const [showWatchlistActions, setShowWatchlistActions] = useState(false);
 
   return (
@@ -109,12 +126,12 @@ const WatchListItem = ({ stock }) => {
           <span className="price">{formatMoney(stock.price)}</span>
         </div>
       </div>
-      {showWatchlistActions && <WatchListActions stock={stock} />}
+      {showWatchlistActions && <WatchListActions stock={stock} onShowChart={onShowChart} />}
     </li>
   );
 };
 
-const WatchListActions = ({ stock }) => {
+const WatchListActions = ({ stock, onShowChart }) => {
   const { openOrderWindow } = useContext(GeneralContext);
 
   return (
@@ -130,8 +147,8 @@ const WatchListActions = ({ stock }) => {
             Sell
           </button>
         </Tooltip>
-        <Tooltip title="Analytics" placement="top" arrow TransitionComponent={Grow}>
-          <button className="action">
+        <Tooltip title="Price chart" placement="top" arrow TransitionComponent={Grow}>
+          <button className="action" onClick={() => onShowChart(stock.symbol)}>
             <BarChartOutlined className="icon" />
           </button>
         </Tooltip>

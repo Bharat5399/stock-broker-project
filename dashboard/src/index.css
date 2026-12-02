@@ -844,3 +844,28 @@ hr {
 
 
 
+
+.price-chart {
+  padding: 12px 14px;
+  border-bottom: 0.8px solid rgb(235, 234, 234);
+}
+
+.price-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.price-chart-header button {
+  border: 1px solid rgb(221, 221, 221);
+  background: #fff;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.price-chart-empty {
+  font-size: 0.8rem;
+  color: rgb(150, 150, 150);
+}
