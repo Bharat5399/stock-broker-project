@@ -6,13 +6,16 @@ import GeneralContext from "./GeneralContext";
 
 import "./BuyActionWindow.css";
 
-// Market order window, used for both BUY and SELL.
-// The server fills the order at the current market price.
+// Order window, used for both BUY and SELL.
+// MARKET: the server fills the order now, at the current price.
+// LIMIT: the order waits until the price reaches the limit price.
 const BuyActionWindow = ({ uid, mode = "BUY" }) => {
   const { closeOrderWindow, refreshData } = useContext(GeneralContext);
 
   const [stockQuantity, setStockQuantity] = useState("1");
   const [livePrice, setLivePrice] = useState(null);
+  const [orderType, setOrderType] = useState("MARKET");
+  const [limitPrice, setLimitPrice] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [doneMessage, setDoneMessage] = useState("");
@@ -40,18 +43,32 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
     };
   }, [uid]);
 
+  const isLimit = orderType === "LIMIT";
   const qty = Number(stockQuantity);
-  const estimate = livePrice && Number.isInteger(qty) ? livePrice * qty : 0;
+  const unitPrice = isLimit ? Number(limitPrice) : livePrice;
+  const estimate = unitPrice && Number.isInteger(qty) ? unitPrice * qty : 0;
+
+  const chooseType = (type) => {
+    setOrderType(type);
+    // Start the limit price at the current price, so the user only nudges it.
+    if (type === "LIMIT" && !limitPrice && livePrice) setLimitPrice(String(livePrice));
+  };
 
   const handleOrderClick = async () => {
     if (!Number.isInteger(qty) || qty <= 0) {
       setError("Quantity must be a whole number above 0.");
       return;
     }
+    if (isLimit && !(Number(limitPrice) > 0)) {
+      setError("Enter a limit price above 0.");
+      return;
+    }
     setError("");
     setSubmitting(true);
     try {
-      const { data } = await api.post("/api/orders", { name: uid, qty, mode });
+      const order = { name: uid, qty, mode, type: orderType };
+      if (isLimit) order.limitPrice = Number(limitPrice);
+      const { data } = await api.post("/api/orders", order);
       setDoneMessage(data.message);
       refreshData(); // reload holdings, orders, funds...
       closeTimer.current = setTimeout(closeOrderWindow, 1800);
@@ -65,8 +82,30 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
     <div className="container" id="buy-window">
       <div className="regular-order">
         <h4 style={{ margin: 0 }}>
-          {isSell ? "Sell" : "Buy"} {uid} <small>· Market order</small>
+          {isSell ? "Sell" : "Buy"} {uid}
         </h4>
+        <div className="order-type">
+          <label>
+            <input
+              type="radio"
+              name="orderType"
+              checked={!isLimit}
+              onChange={() => chooseType("MARKET")}
+              disabled={submitting}
+            />
+            Market
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="orderType"
+              checked={isLimit}
+              onChange={() => chooseType("LIMIT")}
+              disabled={submitting}
+            />
+            Limit
+          </label>
+        </div>
         <div className="inputs">
           <fieldset>
             <legend>Qty.</legend>
@@ -81,18 +120,40 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
               disabled={submitting}
             />
           </fieldset>
-          <fieldset>
-            <legend>Market price</legend>
-            <input
-              type="text"
-              name="price"
-              id="price"
-              value={livePrice ? formatMoney(livePrice) : "..."}
-              readOnly
-            />
-          </fieldset>
+          {isLimit ? (
+            <fieldset>
+              <legend>Limit price</legend>
+              <input
+                type="number"
+                name="limitPrice"
+                id="limitPrice"
+                min="0"
+                step="0.05"
+                onChange={(e) => setLimitPrice(e.target.value)}
+                value={limitPrice}
+                disabled={submitting}
+              />
+            </fieldset>
+          ) : (
+            <fieldset>
+              <legend>Market price</legend>
+              <input
+                type="text"
+                name="price"
+                id="price"
+                value={livePrice ? formatMoney(livePrice) : "..."}
+                readOnly
+              />
+            </fieldset>
+          )}
         </div>
         {error && <p className="order-error">{error}</p>}
+        {isLimit && livePrice && (
+          <p className="order-hint">
+            Now {formatMoney(livePrice)}. {isSell ? "Sells" : "Buys"} when the price is{" "}
+            {isSell ? "at or above" : "at or below"} your limit.
+          </p>
+        )}
         {doneMessage && <p className="order-success">{doneMessage} ✓</p>}
       </div>
 
