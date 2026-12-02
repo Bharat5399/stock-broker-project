@@ -1,0 +1,410 @@
+openapi: 3.0.3
+info:
+  title: Axovest API
+  version: 1.0.0
+  description: |
+    REST API for Axovest, a stock-trading demo. Prices are simulated and all
+    cash is virtual. Errors always look like `{ "message": "..." }`.
+
+    To try the locked routes: call `/api/auth/login` (or `/api/auth/register`),
+    copy the `token`, click **Authorize** and paste it.
+servers:
+  - url: /
+tags:
+  - name: Auth
+  - name: Market
+  - name: Portfolio
+  - name: Orders
+  - name: Account
+  - name: Health
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    BadRequest:
+      description: Invalid input
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Unauthorized:
+      description: Missing, invalid or expired token
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    TooManyRequests:
+      description: Rate limit reached
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        message: { type: string, example: Insufficient funds. }
+
+    User:
+      type: object
+      properties:
+        id: { type: string }
+        username: { type: string, example: satish }
+        email: { type: string, example: satish@example.com }
+
+    AuthResponse:
+      type: object
+      properties:
+        message: { type: string, example: Login successful }
+        token: { type: string, description: JWT, valid for 1 day }
+        user: { $ref: "#/components/schemas/User" }
+
+    Quote:
+      type: object
+      properties:
+        symbol: { type: string, example: INFY }
+        price: { type: number, example: 1561.2 }
+        prevClose: { type: number, example: 1555.45 }
+        change: { type: number, example: 5.75 }
+        changePercent: { type: number, example: 0.37 }
+        isDown: { type: boolean, example: false }
+
+    Holding:
+      type: object
+      properties:
+        _id: { type: string }
+        name: { type: string, example: INFY }
+        qty: { type: integer, example: 10 }
+        avg: { type: number, description: Average buy price }
+        ltp: { type: number, description: Last traded (current) price }
+        invested: { type: number }
+        currentValue: { type: number }
+        pnl: { type: number }
+        pnlPercent: { type: number }
+        dayChangePercent: { type: number }
+
+    Position:
+      type: object
+      properties:
+        name: { type: string }
+        buyQty: { type: integer }
+        sellQty: { type: integer }
+        netQty: { type: integer }
+        buyAvg: { type: number }
+        sellAvg: { type: number }
+        ltp: { type: number }
+        pnl: { type: number }
+
+    Order:
+      type: object
+      properties:
+        _id: { type: string }
+        name: { type: string, example: INFY }
+        qty: { type: integer, example: 10 }
+        mode: { type: string, enum: [BUY, SELL] }
+        type: { type: string, enum: [MARKET, LIMIT] }
+        status: { type: string, enum: [PENDING, FILLED, CANCELLED] }
+        limitPrice: { type: number, description: LIMIT orders only }
+        price: { type: number, description: Executed price, set when filled }
+        total: { type: number, description: qty x price, set when filled }
+        pnl: { type: number, description: Realised profit or loss, SELL orders only }
+        createdAt: { type: string, format: date-time }
+
+    OrderRequest:
+      type: object
+      required: [name, qty, mode]
+      properties:
+        name: { type: string, example: INFY }
+        qty: { type: integer, minimum: 1, maximum: 10000, example: 5 }
+        mode: { type: string, enum: [BUY, SELL] }
+        type: { type: string, enum: [MARKET, LIMIT], default: MARKET }
+        limitPrice:
+          type: number
+          description: Required for LIMIT. Must be within 20% of the current price.
+          example: 1540
+
+    Account:
+      type: object
+      properties:
+        funds: { type: number, description: Cash available to trade }
+        holdingsCount: { type: integer }
+        invested: { type: number }
+        currentValue: { type: number }
+        unrealizedPnl: { type: number }
+        unrealizedPnlPercent: { type: number }
+        realizedPnl: { type: number }
+        totalEquity: { type: number, description: funds + currentValue }
+        startingFunds: { type: number, example: 100000 }
+
+security:
+  - bearerAuth: []
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Health check
+      security: []
+      responses:
+        "200":
+          description: The API is running
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  service: { type: string, example: axovest-api }
+                  uptimeSeconds: { type: integer }
+                  database: { type: string, enum: [connected, disconnected] }
+
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Create an account and log in
+      description: Every new account starts with ₹1,00,000 of virtual cash.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password]
+              properties:
+                username: { type: string, example: satish }
+                email: { type: string, example: satish@example.com }
+                password: { type: string, minLength: 8, maxLength: 72 }
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResponse" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "409":
+          description: Email already registered
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Log in
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, example: satish@example.com }
+                password: { type: string }
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResponse" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401":
+          description: Wrong email or password (same message for both)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: The logged-in user
+      responses:
+        "200":
+          description: The user
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user: { $ref: "#/components/schemas/User" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/market/quotes:
+    get:
+      tags: [Market]
+      summary: Simulated live prices for every stock
+      responses:
+        "200":
+          description: One quote per stock
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Quote" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/market/indices:
+    get:
+      tags: [Market]
+      summary: Simulated NIFTY 50 and SENSEX
+      responses:
+        "200":
+          description: Index quotes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Quote" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/holdings:
+    get:
+      tags: [Portfolio]
+      summary: Holdings with live price and P&L
+      responses:
+        "200":
+          description: The user's holdings
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Holding" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/positions:
+    get:
+      tags: [Portfolio]
+      summary: Today's filled trades, one row per stock
+      responses:
+        "200":
+          description: Today's positions
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Position" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/orders:
+    get:
+      tags: [Orders]
+      summary: Order history, newest first
+      responses:
+        "200":
+          description: The user's orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Order" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [Orders]
+      summary: Place a market or limit order
+      description: |
+        **MARKET** orders are filled straight away at the server's current price.
+        The browser cannot choose the price.
+
+        **LIMIT** orders reserve the cash (BUY) or shares (SELL) and stay
+        `PENDING`. The server checks them every 3 seconds: a BUY fills when the
+        price is at or below the limit, a SELL when it is at or above.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/OrderRequest" }
+      responses:
+        "201":
+          description: Order filled (MARKET) or pending (LIMIT)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string, example: Bought 5 INFY at ₹1, 561.20 }
+                  order: { $ref: "#/components/schemas/Order" }
+                  funds: { type: number, description: Cash left after the order }
+        "400":
+          description: Invalid order, not enough cash, or not enough shares
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409":
+          description: Holdings changed at the same moment, try again
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/orders/{id}/cancel:
+    post:
+      tags: [Orders]
+      summary: Cancel a pending limit order
+      description: Gives back the reserved cash or shares.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Cancelled
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string, example: Order cancelled }
+                  order: { $ref: "#/components/schemas/Order" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404":
+          description: No pending order with this id for this user
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  /api/account:
+    get:
+      tags: [Account]
+      summary: Cash, portfolio value and P&L in one call
+      responses:
+        "200":
+          description: Account summary
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Account" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/account/funds:
+    post:
+      tags: [Account]
+      summary: Add virtual cash (demo only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount: { type: integer, minimum: 100, maximum: 500000, example: 10000 }
+      responses:
+        "200":
+          description: Cash added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string, example: Funds added }
+                  funds: { type: number }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }

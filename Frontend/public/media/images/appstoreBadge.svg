@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="168" height="50" viewBox="0 0 168 50">
-  <rect width="168" height="50" rx="6" fill="#000"/>
-  <rect x="0.5" y="0.5" width="167" height="49" rx="5.5" fill="none" stroke="#a6a6a6"/>
-  <text x="22" y="30" font-family="Arial, sans-serif" font-size="26" fill="#fff">&#63743;</text>
-  <text x="46" y="21" font-family="Arial, sans-serif" font-size="8.5" fill="#fff">Download on the</text>
-  <text x="46" y="36" font-family="Arial, sans-serif" font-size="16" fill="#fff" font-weight="600">App Store</text>
-</svg>

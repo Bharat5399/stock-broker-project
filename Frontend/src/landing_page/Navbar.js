@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
+import Logo from "./Logo";
 
 function Navbar() {
   const location = useLocation();
@@ -13,11 +14,7 @@ function Navbar() {
     >
       <div className="container p-2">
         <Link className="navbar-brand" to="/">
-          <img
-            src="https://zerodha.com/static/images/logo.svg"
-            style={{ width: "140px" }}
-            alt="Logo"
-          />
+          <Logo height={38} />
         </Link>
         <button
           className="navbar-toggler"
@@ -32,6 +29,14 @@ function Navbar() {
         </button>
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <ul className="navbar-nav mb-lg-0 ms-auto">
+            <li className="nav-item">
+              <Link
+                className={`nav-link ${isActive("/login") ? "active fw-bold" : ""}`}
+                to="/login"
+              >
+                Login
+              </Link>
+            </li>
             <li className="nav-item">
               <Link
                 className={`nav-link ${isActive("/signup") ? "active fw-bold" : ""}`}

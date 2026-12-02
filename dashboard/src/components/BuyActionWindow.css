@@ -219,3 +219,59 @@
     color: #fff;
   }
   
+/* ---- added in Phase 1 ---- */
+.container {
+  cursor: default; /* the window is no longer draggable */
+}
+
+.buttons button.btn {
+  border: none;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.buttons button.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-red {
+  background: #df514c;
+}
+
+.btn-red:hover {
+  background: #e8756f;
+}
+
+.order-error {
+  color: #df514c;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.order-success {
+  color: #387ed1;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.order-type {
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+  margin: 8px 0;
+}
+
+.order-type label {
+  cursor: pointer;
+}
+
+.order-type input {
+  margin-right: 4px;
+}
+
+.order-hint {
+  color: rgb(120, 120, 120);
+  font-size: 0.75rem;
+  margin: 0 0 4px;
+}

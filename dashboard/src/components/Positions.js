@@ -1,44 +1,56 @@
 import React from "react";
+import { useApi } from "./useApi";
+import { formatMoney, pnlClass } from "../utils/format";
 
-import { positions } from "../data/data";
-
+// Positions = what you traded today (net quantity and P&L against the live price).
 const Positions = () => {
+  const { data: rows, loading, error } = useApi("/api/positions", { pollMs: 5000 });
+
+  if (loading) return <p>Loading positions...</p>;
+  if (error && !rows) return <p className="loss">{error}</p>;
+
+  if (!rows || rows.length === 0) {
+    return (
+      <div className="orders">
+        <div className="no-orders">
+          <p>No trades today. Positions appear here once you place an order.</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
-      <h3 className="title">Positions ({positions.length})</h3>
+      <h3 className="title">Positions ({rows.length})</h3>
 
       <div className="order-table">
         <table>
-          <tr>
-            <th>Product</th>
-            <th>Instrument</th>
-            <th>Qty.</th>
-            <th>Avg.</th>
-            <th>LTP</th>
-            <th>P&L</th>
-            <th>Chg.</th>
-          </tr>
-
-          {positions.map((stock, index) => {
-            const curValue = stock.price * stock.qty;
-            const isProfit = curValue - stock.avg * stock.qty >= 0.0;
-            const profClass = isProfit ? "profit" : "loss";
-            const dayClass = stock.isLoss ? "loss" : "profit";
-
-            return (
-              <tr key={index}>
-                <td>{stock.product}</td>
-                <td>{stock.name}</td>
-                <td>{stock.qty}</td>
-                <td>{stock.avg.toFixed(2)}</td>
-                <td>{stock.price.toFixed(2)}</td>
-                <td className={profClass}>
-                  {(curValue - stock.avg * stock.qty).toFixed(2)}
-                </td>
-                <td className={dayClass}>{stock.day}</td>
+          <thead>
+            <tr>
+              <th>Instrument</th>
+              <th>Bought</th>
+              <th>Sold</th>
+              <th>Net qty.</th>
+              <th>Buy avg.</th>
+              <th>Sell avg.</th>
+              <th>LTP</th>
+              <th>P&L</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.name}>
+                <td>{r.name}</td>
+                <td>{r.buyQty}</td>
+                <td>{r.sellQty}</td>
+                <td>{r.netQty}</td>
+                <td>{r.buyQty ? formatMoney(r.buyAvg) : "-"}</td>
+                <td>{r.sellQty ? formatMoney(r.sellAvg) : "-"}</td>
+                <td>{formatMoney(r.ltp)}</td>
+                <td className={pnlClass(r.pnl)}>{formatMoney(r.pnl)}</td>
               </tr>
-            );
-          })}
+            ))}
+          </tbody>
         </table>
       </div>
     </>

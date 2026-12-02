@@ -9,9 +9,9 @@ function Hero() {
           Sleek, modern and intuitive trading platforms
         </h3>
         <p className="mt-3 mb-5">
-          Check out our{" "}
-          <a href="#universe" style={{ textDecoration: "none" }}>
-            investment offerings{" "}
+          Take a look at the{" "}
+          <a href="#stack" style={{ textDecoration: "none" }}>
+            tech stack{" "}
             <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
           </a>
         </p>

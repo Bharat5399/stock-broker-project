@@ -2,7 +2,11 @@ import React, { useState } from "react";
 
 import { Link } from "react-router-dom";
 
+import { useAuth } from "./AuthContext";
+import { logout } from "../utils/api";
+
 const Menu = () => {
+  const { user } = useAuth();
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
 
@@ -19,7 +23,7 @@ const Menu = () => {
 
   return (
     <div className="menu-container">
-      <img src="logo.png" style={{ width: "50px" }} />
+      <img src="/logo.svg" alt="Axovest" style={{ width: "38px" }} />
       <div className="menus">
         <ul>
           <li>
@@ -90,9 +94,32 @@ const Menu = () => {
           </li>
         </ul>
         <hr />
-        <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
+        <div
+          className="profile"
+          onClick={handleProfileClick}
+          style={{ position: "relative", cursor: "pointer" }}
+        >
+          <div className="avatar">
+            {(user?.username || "?").slice(0, 2).toUpperCase()}
+          </div>
+          <p className="username">{user?.username}</p>
+          {isProfileDropdownOpen && (
+            <button
+              onClick={logout}
+              style={{
+                position: "absolute",
+                top: "100%",
+                right: 0,
+                padding: "6px 14px",
+                border: "1px solid #ddd",
+                background: "#fff",
+                cursor: "pointer",
+                zIndex: 10,
+              }}
+            >
+              Logout
+            </button>
+          )}
         </div>
       </div>
     </div>

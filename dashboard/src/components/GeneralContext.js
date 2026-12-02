@@ -1,35 +1,37 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 
 import BuyActionWindow from "./BuyActionWindow";
 
 const GeneralContext = React.createContext({
-  openBuyWindow: (uid) => {},
-  closeBuyWindow: () => {},
+  openOrderWindow: (uid, mode) => {},
+  closeOrderWindow: () => {},
+  dataVersion: 0,
+  refreshData: () => {},
 });
 
 export const GeneralContextProvider = (props) => {
-  const [isBuyWindowOpen, setIsBuyWindowOpen] = useState(false);
-  const [selectedStockUID, setSelectedStockUID] = useState("");
+  // null = closed, otherwise { uid, mode: "BUY" | "SELL" }
+  const [orderWindow, setOrderWindow] = useState(null);
 
-  const handleOpenBuyWindow = (uid) => {
-    setIsBuyWindowOpen(true);
-    setSelectedStockUID(uid);
-  };
+  // Goes up by one after every order, so pages know to reload their data.
+  const [dataVersion, setDataVersion] = useState(0);
+  const refreshData = useCallback(() => setDataVersion((v) => v + 1), []);
 
-  const handleCloseBuyWindow = () => {
-    setIsBuyWindowOpen(false);
-    setSelectedStockUID("");
-  };
+  const openOrderWindow = (uid, mode = "BUY") => setOrderWindow({ uid, mode });
+  const closeOrderWindow = () => setOrderWindow(null);
 
   return (
     <GeneralContext.Provider
-      value={{
-        openBuyWindow: handleOpenBuyWindow,
-        closeBuyWindow: handleCloseBuyWindow,
-      }}
+      value={{ openOrderWindow, closeOrderWindow, dataVersion, refreshData }}
     >
       {props.children}
-      {isBuyWindowOpen && <BuyActionWindow uid={selectedStockUID} />}
+      {orderWindow && (
+        <BuyActionWindow
+          key={`${orderWindow.uid}-${orderWindow.mode}`}
+          uid={orderWindow.uid}
+          mode={orderWindow.mode}
+        />
+      )}
     </GeneralContext.Provider>
   );
 };

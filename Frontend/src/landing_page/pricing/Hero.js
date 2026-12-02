@@ -6,12 +6,12 @@ function Hero() {
       <div className="row p-5 mt-5 border-bottom text-center">
         <h1>Pricing</h1>
         <h3 className="text-muted mt-3 fs-5">
-          Free equity investments and flat ₹20 traday and F&O trades
+          Free equity investments and flat ₹20 intraday and F&O trades (demo pricing)
         </h3>
       </div>
       <div className="row p-5 mt-5 text-center">
         <div className="col-4 p-4">
-          <img src="https://zerodha.com/static/images/pricing-eq.svg" />
+          <img src="/brand/art/price-free.svg" alt="" style={{ width: "100px" }} />
           <h1 className="fs-3">Free equity delivery</h1>
           <p className="text-muted">
             All equity delivery investments (NSE, BSE), are absolutely free — ₹
@@ -19,15 +19,15 @@ function Hero() {
           </p>
         </div>
         <div className="col-4 p-4">
-          <img src="https://zerodha.com/static/images/other-trades.svg" />
-          <h1 className="fs-3">Intraday and F&O trades</h1>
+          <img src="/brand/art/price-flat.svg" alt="" style={{ width: "100px" }} />
+          <h1 className="fs-3">Inintraday and F&O trades</h1>
           <p className="text-muted">
             Flat Rs. 20 or 0.03% (whichever is lower) per executed order on
-            intraday trades across equity, currency, and commodity trades.
+            inintraday trades across equity, currency, and commodity trades.
           </p>
         </div>
         <div className="col-4 p-4">
-          <img src="https://zerodha.com/static/images/pricing-eq.svg" />
+          <img src="/brand/art/price-free.svg" alt="" style={{ width: "100px" }} />
           <h1 className="fs-3">Free direct MF</h1>
           <p className="text-muted">
             All direct mutual fund investments are absolutely free — ₹ 0

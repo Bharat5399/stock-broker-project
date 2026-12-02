@@ -3,59 +3,34 @@ import React from "react";
 import Hero from "./Hero";
 import LeftSection from "./LeftSection";
 import RightSection from "./RightSection";
-import Universe from "./Universe";
+import TechStack from "./TechStack";
 
 function ProductsPage() {
   return (
     <>
       <Hero />
       <LeftSection
-        imageURL="https://zerodha.com/static/images/products-kite.png"
-        productName="Kite"
-        productDesription="Our ultra-fast flagship trading platform with streaming market data, advanced charts, an elegant UI, and more. Enjoy the Kite experience seamlessly on your Android and iOS devices."
-        tryDemo="https://kite-demo.zerodha.com"
-        learnMore="https://zerodha.com/products/kite"
-        googlePlay="https://play.google.com/store/apps/details?id=com.zerodha.kite3"
-        appStore="https://apps.apple.com/in/app/kite-zerodha/id1449453802"
+        imageURL="/brand/art/product-trade.svg"
+        productName="Axovest Trade"
+        productDesription="Watch your favourite stocks and place buy or sell orders straight from your watchlist. Prices are pre-filled and every order is validated by the server."
+        linkTo="/signup"
+        linkLabel="Start trading"
       />
       <RightSection
-        imageURL="https://zerodha.com/static/images/products-console.png"
-        productName="Console"
-        productDesription="The central dashboard for your Zerodha account. Gain insights into your trades and investments with in-depth reports and visualisations."
-        learnMore="https://zerodha.com/products/console"
+        imageURL="/brand/art/product-portfolio.svg"
+        productName="Axovest Portfolio"
+        productDesription="See your holdings, positions and profit and loss in one view. Totals are calculated from your data, so the numbers always add up."
+        linkTo="/signup"
+        linkLabel="View your portfolio"
       />
       <LeftSection
-        imageURL="https://zerodha.com/static/images/products-coin.png"
-        productName="Coin"
-        productDesription="Buy direct mutual funds online, commission-free, delivered directly to your Demat account. Enjoy the investment experience on your Android and iOS devices."
-        tryDemo="https://coin.zerodha.com"
-        learnMore="https://coin.zerodha.com"
-        googlePlay="https://play.google.com/store/apps/details?id=com.zerodha.coin"
-        appStore="https://apps.apple.com/in/app/coin-by-zerodha/id1392892554"
+        imageURL="/brand/art/product-secure.svg"
+        productName="Axovest ID"
+        productDesription="One secure account for everything. Passwords are hashed with bcrypt, sessions use signed JWT tokens, and each user's data is kept private."
+        linkTo="/login"
+        linkLabel="Log in"
       />
-      <RightSection
-        imageURL="https://zerodha.com/static/images/kite-trade/landing.svg"
-        productName="Kite Connect API"
-        productDesription="Build powerful trading platforms and experiences with our super simple HTTP/JSON APIs. If you are a startup, build your investment app and showcase it to our clientbase."
-        learnMore="https://zerodha.com/products/api/"
-      />
-      <LeftSection
-        imageURL="https://zerodha.com/static/images/varsity-products.svg"
-        productName="Varsity mobile"
-        productDesription="An easy to grasp, collection of stock market lessons with in-depth coverage and illustrations. Content is broken down into bite-size cards to help you learn on the go."
-        tryDemo="https://zerodha.com/varsity/"
-        learnMore="https://zerodha.com/varsity/"
-        googlePlay="https://play.google.com/store/apps/details?id=com.zerodha.varsity"
-        appStore="https://apps.apple.com/in/app/varsity-by-zerodha/id1474610753"
-      />
-      <p className="text-center mt-5 mb-5">
-        Want to know more about our technology stack? Check out the{" "}
-        <a href="https://zerodha.tech/" target="_blank" rel="noreferrer">
-          Zerodha.tech
-        </a>{" "}
-        blog.
-      </p>
-      <Universe />
+      <TechStack />
     </>
   );
 }
