@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { api, goToDashboard, getErrorMessage } from "../../utils/api";
+import { useSlowNotice } from "../../utils/useSlowNotice";
 
 function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const slow = useSlowNotice(loading);
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -71,6 +73,12 @@ function Login() {
         >
           {loading ? "Logging in..." : "Log in"}
         </button>
+        {slow && (
+          <p className="text-muted small text-center mt-2">
+            The server is waking up (free hosting sleeps when idle). This can
+            take up to a minute, please wait.
+          </p>
+        )}
       </form>
 
       <p className="text-center text-muted mt-3">

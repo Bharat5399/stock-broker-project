@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { api, getToken, logout } from "../utils/api";
+import { useSlowNotice } from "../utils/useSlowNotice";
 
 const AuthContext = createContext({ user: null });
 
@@ -12,6 +13,7 @@ export const useAuth = () => useContext(AuthContext);
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [status, setStatus] = useState("loading"); // loading | ready | error
+  const slow = useSlowNotice(status === "loading");
 
   const loadUser = () => {
     if (!getToken()) {
@@ -31,7 +33,17 @@ export const AuthProvider = ({ children }) => {
   useEffect(loadUser, []);
 
   if (status === "loading") {
-    return <p style={{ padding: "40px" }}>Loading your dashboard...</p>;
+    return (
+      <div style={{ padding: "40px" }}>
+        <p>Loading your dashboard...</p>
+        {slow && (
+          <p>
+            The server is waking up (free hosting sleeps when idle). This can
+            take up to a minute, please wait.
+          </p>
+        )}
+      </div>
+    );
   }
 
   if (status === "error") {
