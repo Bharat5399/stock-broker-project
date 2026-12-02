@@ -40,6 +40,8 @@ module.exports = {
   // Trading rules
   START_FUNDS: 100000, // virtual cash for every new account
   MAX_ORDER_QTY: 10000,
+  LIMIT_PRICE_BAND: 0.2, // a limit price must be within 20% of the current price
+  MATCH_INTERVAL_MS: 3000, // how often pending limit orders are checked
   MAX_TOP_UP: 500000, // per "add funds" request
   MAX_TOTAL_FUNDS: 5000000, // cap for a demo account
 };
