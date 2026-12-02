@@ -45,27 +45,60 @@ async function addToHolding(userId, name, qty, price) {
   throw new AppError("The market is busy, please try again.", 409);
 }
 
+// Take cash from the user, but only if they have enough. One conditional
+// update, so two orders at the same moment can never overspend.
+async function takeCash(userId, amount) {
+  const user = await UserModel.findOneAndUpdate(
+    { _id: userId, funds: { $gte: amount } },
+    { $inc: { funds: -amount } },
+    { new: true },
+  );
+  if (!user) {
+    const current = await UserModel.findById(userId);
+    throw new AppError(
+      `Insufficient funds. You need ${inr(amount)} but have ${inr(round2(current?.funds ?? 0))}.`,
+    );
+  }
+  return user;
+}
+
+const giveCash = (userId, amount) =>
+  UserModel.findOneAndUpdate({ _id: userId }, { $inc: { funds: amount } }, { new: true });
+
+// Remove shares from a holding, but only if the user owns enough (same idea
+// as takeCash, so two orders can never oversell). Returns the holding as it
+// was before, so the caller knows the average cost.
+async function takeShares(userId, name, qty) {
+  const holding = await HoldingsModel.findOne({ userId, name });
+  const owned = holding ? holding.qty : 0;
+  if (owned < qty) {
+    throw new AppError(
+      owned === 0
+        ? `You don't own any ${name} to sell.`
+        : `You only own ${owned} share${owned === 1 ? "" : "s"} of ${name}.`,
+    );
+  }
+
+  const before = await HoldingsModel.findOneAndUpdate(
+    { _id: holding._id, qty: { $gte: qty } },
+    { $inc: { qty: -qty } },
+    { new: false },
+  );
+  if (!before) throw new AppError("Your holdings changed, please try again.", 409);
+  return before;
+}
+
 async function buy(userId, name, qty, price) {
   const cost = round2(price * qty);
   await ensureFunds(userId);
 
   // Take the money first (impossible to overspend, even in parallel).
-  const debited = await UserModel.findOneAndUpdate(
-    { _id: userId, funds: { $gte: cost } },
-    { $inc: { funds: -cost } },
-    { new: true },
-  );
-  if (!debited) {
-    const user = await UserModel.findById(userId);
-    throw new AppError(
-      `Insufficient funds. You need ${inr(cost)} but have ${inr(round2(user?.funds ?? 0))}.`,
-    );
-  }
+  const debited = await takeCash(userId, cost);
 
   try {
     await addToHolding(userId, name, qty, price);
   } catch (error) {
-    await UserModel.updateOne({ _id: userId }, { $inc: { funds: cost } }); // refund
+    await giveCash(userId, cost); // refund
     throw error;
   }
 
@@ -77,31 +110,12 @@ async function sell(userId, name, qty, price) {
   const proceeds = round2(price * qty);
   await ensureFunds(userId);
 
-  const holding = await HoldingsModel.findOne({ userId, name });
-  const owned = holding ? holding.qty : 0;
-  if (owned < qty) {
-    throw new AppError(
-      owned === 0
-        ? `You don't own any ${name} to sell.`
-        : `You only own ${owned} share${owned === 1 ? "" : "s"} of ${name}.`,
-    );
-  }
-
   // Remove the shares first (impossible to oversell).
-  const before = await HoldingsModel.findOneAndUpdate(
-    { _id: holding._id, qty: { $gte: qty } },
-    { $inc: { qty: -qty } },
-    { new: false },
-  );
-  if (!before) throw new AppError("Your holdings changed, please try again.", 409);
+  const before = await takeShares(userId, name, qty);
 
   let credited;
   try {
-    credited = await UserModel.findOneAndUpdate(
-      { _id: userId },
-      { $inc: { funds: proceeds } },
-      { new: true },
-    );
+    credited = await giveCash(userId, proceeds);
   } catch (error) {
     await HoldingsModel.updateOne({ _id: before._id }, { $inc: { qty } }); // put shares back
     throw error;
@@ -123,4 +137,4 @@ async function sell(userId, name, qty, price) {
   return { order, funds: round2(credited.funds) };
 }
 
-module.exports = { buy, sell, inr };
+module.exports = { buy, sell, inr, takeCash, giveCash, takeShares, addToHolding };
