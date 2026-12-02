@@ -58,6 +58,7 @@ function startOfTodayIST(now = Date.now()) {
 function computePositions(orders, getQuoteFn) {
   const bySymbol = new Map();
   for (const o of orders) {
+    if (o.status && o.status !== "FILLED") continue; // pending or cancelled limit orders
     const p = bySymbol.get(o.name) || {
       name: o.name,
       buyQty: 0,
