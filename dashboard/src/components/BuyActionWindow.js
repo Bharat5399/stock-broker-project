@@ -113,6 +113,7 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
               type="number"
               name="qty"
               id="qty"
+              aria-label="Quantity"
               min="1"
               step="1"
               onChange={(e) => setStockQuantity(e.target.value)}
@@ -127,6 +128,7 @@ const BuyActionWindow = ({ uid, mode = "BUY" }) => {
                 type="number"
                 name="limitPrice"
                 id="limitPrice"
+                aria-label="Limit price"
                 min="0"
                 step="0.05"
                 onChange={(e) => setLimitPrice(e.target.value)}
