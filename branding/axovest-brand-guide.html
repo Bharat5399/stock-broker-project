@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Axovest – Brand Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1F3A'/%3E%3Cpath d='M17 47 32 15 47 47' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 42 29 35 34 39 44 27' fill='none' stroke='%2310B981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFC;--card:#FFFFFF;--text:#0B1F3A;--muted:#475569;--line:#E2E8F0;--navy:#0B1F3A;--em:#10B981;--emd:#047857;--mint:#D1FAE5;--wm1:#0B1F3A;--wm2:#059669;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07142A;--card:#0B1F3A;--text:#F1F5F9;--muted:#A8B5C7;--line:#1E3354;--wm1:#FFFFFF;--wm2:#34D399}}
+:root[data-theme="dark"]{--bg:#07142A;--card:#0B1F3A;--text:#F1F5F9;--muted:#A8B5C7;--line:#1E3354;--wm1:#FFFFFF;--wm2:#34D399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55}
+main{max-width:960px;margin:0 auto;padding:48px 20px 72px}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+h2{font-size:1.5rem;margin:56px 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.hero{display:flex;flex-direction:column;gap:18px;padding:48px 28px;background:var(--navy);border-radius:24px;color:#fff}
+.hero .lockup{display:flex;align-items:center;gap:18px}
+.hero svg{width:84px;height:84px}
+.wm{font-weight:800;letter-spacing:-.03em;line-height:1}
+.hero .wm{font-size:3.4rem;color:#fff}.hero .wm span{color:#34D399}
+.hero p{margin:0;font-size:1.15rem;color:#CBD5E1;max-width:560px}
+.tag{display:inline-block;align-self:flex-start;background:rgba(52,211,153,.15);color:#6EE7B7;border-radius:99px;padding:4px 12px;font-size:.8rem;font-weight:600}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:1rem;margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.sw{height:84px;border-radius:12px;margin-bottom:12px;display:flex;align-items:flex-end;padding:10px;font-weight:700;font-size:.8rem}
+.hex{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;color:var(--muted)}
+.logos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tile{border-radius:16px;padding:32px 20px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line);min-height:130px}
+.tile svg{width:52px;height:52px}.tile .wm{font-size:1.9rem}
+.t-light{background:#fff}.t-light .wm{color:#0B1F3A}.t-light .wm span{color:#059669}
+.t-dark{background:#0B1F3A}.t-dark .wm{color:#fff}.t-dark .wm span{color:#34D399}
+.t-em{background:#10B981}.t-em .wm{color:#0B1F3A}.t-em .wm span{color:#0B1F3A}
+.caption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.type-big{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.nav-demo{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;color:#0B1F3A;flex-wrap:wrap;gap:10px}
+.nav-demo .lk{display:flex;gap:22px;font-weight:500;font-size:.92rem;color:#475569}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;font-size:.92rem}
+.btn-p{background:var(--emd);color:#fff}.btn-s{background:transparent;color:var(--emd);border:2px solid var(--emd)}
+.do li,.dont li{margin:6px 0;font-size:.92rem;color:var(--muted)}
+ul{padding-left:20px;margin:8px 0 0}
+.ok{color:var(--emd);font-weight:700}.no{color:#DC2626;font-weight:700}
+.clear{position:relative;display:inline-flex;padding:26px;border:2px dashed var(--em);border-radius:8px}
+.clear svg{width:52px;height:52px;display:block}
+@media(max-width:560px){.hero .wm{font-size:2.5rem}.hero svg{width:64px;height:64px}.type-big{font-size:2rem}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#0B1F3A"/>
+    <path d="M17 47 L32 15 L47 47" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 42 L29 35 L34 39 L44 27" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M37.5 26.5 H44.5 V33.5" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mark-em" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#0B1F3A"/>
+    <path d="M17 47 L32 15 L47 47" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 42 L29 35 L34 39 L44 27" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M37.5 26.5 H44.5 V33.5" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<main>
+  <section class="hero">
+    <span class="tag">Brand guide v1.0</span>
+    <div class="lockup"><svg role="img" aria-label="Axovest logo"><use href="#mark"/></svg><div class="wm">Axo<span>vest</span></div></div>
+    <p>Invest with purpose. A full-stack trading platform designed to feel calm, trustworthy and quietly ambitious.</p>
+  </section>
+
+  <h2>The idea</h2>
+  <p class="sub"><b>Axovest</b> joins <em>axis</em> and <em>invest</em>. Every good investing decision pivots on a clear axis: your goals. The name is short, easy to say, and had no match in a web search for a trading or broking brand.</p>
+  <div class="grid">
+    <div class="card"><h3>The letter A</h3><p>The first letter of Axovest: a strong, stable peak. Trust and structure come first, as in finance.</p></div>
+    <div class="card"><h3>The crossbar</h3><p>Replaced by a rising trend line, so the chart is built into the letter.</p></div>
+    <div class="card"><h3>The breakout</h3><p>The arrow leaves the A: growth that goes beyond the frame.</p></div>
+  </div>
+
+  <h2>Logo</h2>
+  <p class="sub">Use the full logo wherever there is room, and the icon alone for favicons, app icons and avatars.</p>
+  <div class="logos">
+    <div><div class="tile t-light"><svg><use href="#mark"/></svg><div class="wm">Axo<span>vest</span></div></div><p class="caption">On white / light surfaces</p></div>
+    <div><div class="tile t-dark"><svg><use href="#mark"/></svg><div class="wm">Axo<span>vest</span></div></div><p class="caption">On navy / dark surfaces</p></div>
+    <div><div class="tile t-em"><svg><use href="#mark"/></svg><div class="wm">Axo<span>vest</span></div></div><p class="caption">On emerald (single-colour wordmark)</p></div>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><h3>Clear space</h3><p>Keep empty space equal to half the icon’s height around the logo.</p><div style="margin-top:14px"><div class="clear"><svg><use href="#mark"/></svg></div></div></div>
+    <div class="card do"><h3 class="ok">Do</h3><ul><li>Keep the icon’s rounded square</li><li>Use the supplied SVG files</li><li>Minimum icon size: 16 px</li></ul></div>
+    <div class="card dont"><h3 class="no">Don’t</h3><ul><li>Stretch, rotate or recolour the mark</li><li>Add shadows or gradients</li><li>Place on busy photos</li></ul></div>
+  </div>
+
+  <h2>Colour</h2>
+  <p class="sub">Navy carries trust. Emerald carries growth. Contrast ratios are WCAG-checked.</p>
+  <div class="grid">
+    <div class="card"><div class="sw" style="background:#0B1F3A;color:#fff">Midnight Navy</div><div class="hex">#0B1F3A · primary</div><p class="caption">White text on it: 16.5:1 (AAA)</p></div>
+    <div class="card"><div class="sw" style="background:#10B981;color:#0B1F3A">Growth Emerald</div><div class="hex">#10B981 · accent</div><p class="caption">On navy: 6.5:1. Use for graphics and highlights</p></div>
+    <div class="card"><div class="sw" style="background:#047857;color:#fff">Emerald Deep</div><div class="hex">#047857 · buttons, links</div><p class="caption">White text on it: 5.5:1 (AA)</p></div>
+    <div class="card"><div class="sw" style="background:#D1FAE5;color:#0B1F3A">Mint</div><div class="hex">#D1FAE5 · soft backgrounds</div><p class="caption">Badges, highlights, success states</p></div>
+    <div class="card"><div class="sw" style="background:#F8FAFC;color:#0B1F3A;border:1px solid #E2E8F0">Cloud</div><div class="hex">#F8FAFC · page background</div><p class="caption">Slate text #475569 on white: 7.6:1</p></div>
+    <div class="card"><div class="sw" style="background:#DF514C;color:#fff">Loss Red</div><div class="hex">#DF514C · negative P&amp;L</div><p class="caption">Reserved for losses and errors only</p></div>
+  </div>
+
+  <h2>Typography</h2>
+  <p class="sub">One family, <b>Plus Jakarta Sans</b> (free on Google Fonts): geometric, friendly and highly legible for numbers.</p>
+  <div class="card">
+    <div class="type-big">Invest with purpose.</div>
+    <p style="margin:12px 0 0;font-size:1.05rem;color:var(--text)"><b>800</b> headlines and wordmark · <b>700</b> buttons · <b>500</b> navigation · <b>400</b> body text</p>
+    <p style="margin:10px 0 0;font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums">₹31,428.95 <span style="color:#059669;font-size:1rem">+5.20%</span></p>
+  </div>
+
+  <h2>In use</h2>
+  <p class="sub">How it looks across the product.</p>
+  <div class="nav-demo">
+    <div style="display:flex;align-items:center;gap:10px"><svg width="34" height="34"><use href="#mark"/></svg><span class="wm" style="font-size:1.3rem;color:#0B1F3A">Axo<span style="color:#059669">vest</span></span></div>
+    <div class="lk"><span>Login</span><span>Signup</span><span>About</span><span>Pricing</span></div>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+    <span class="btn btn-p">Create account</span><span class="btn btn-s">Log in</span>
+  </div>
+
+  <h2>Files in your project</h2>
+  <div class="card"><p><b>branding/</b> logo-mark.svg · logo-full.svg · logo-mark-512.png<br><b>Frontend/public/</b> favicon.svg · logo192.png · apple-touch-icon.png · brand/<br><b>Frontend/src/landing_page/Logo.js</b> reusable React logo (<code>&lt;Logo /&gt;</code> or <code>&lt;Logo light /&gt;</code>)</p></div>
+</main>
+</body>
+</html>

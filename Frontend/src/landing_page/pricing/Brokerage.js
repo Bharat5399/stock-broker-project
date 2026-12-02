@@ -5,14 +5,7 @@ function Brokerage() {
     <div className="container">
       <div className="row p-5 mt-5 text-center border-top">
         <div className="col-8 p-4">
-          <a
-            href="https://zerodha.com/brokerage-calculator/"
-            target="_blank"
-            rel="noreferrer"
-            style={{ textDecoration: "none" }}
-          >
-            <h3 className="fs-5">Brokerage calculator</h3>
-          </a>
+          <h3 className="fs-5">Brokerage notes</h3>
           <ul
             style={{ textAlign: "left", lineHeight: "2.5", fontSize: "12px" }}
             className="text-mut"
@@ -41,14 +34,10 @@ function Brokerage() {
           </ul>
         </div>
         <div className="col-4 p-4">
-          <a
-            href="https://zerodha.com/charges/"
-            target="_blank"
-            rel="noreferrer"
-            style={{ textDecoration: "none" }}
-          >
-            <h3 className="fs-5">List of charges</h3>
-          </a>
+          <h3 className="fs-5">List of charges</h3>
+          <p className="text-muted" style={{ fontSize: "12px" }}>
+            Demo figures for a portfolio project.
+          </p>
         </div>
       </div>
     </div>

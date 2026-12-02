@@ -5,9 +5,9 @@ function Hero() {
     <div className="container">
       <div className="row p-5 mt-5 mb-5">
         <h1 className="fs-2 text-center">
-          We pioneered the discount broking model in India
+          Investing should feel clear, calm and in your control.
           <br />
-          Now, we are breaking ground with our technology.
+          That is the idea behind Axovest.
         </h1>
       </div>
 
@@ -17,43 +17,25 @@ function Hero() {
       >
         <div className="col-6 p-5">
           <p>
-            We kick-started operations on the 15th of August, 2010 with the goal
-            of breaking all barriers that traders and investors face in India in
-            terms of cost, support, and technology. We named the company
-            Zerodha, a combination of Zero and "Rodha", the Sanskrit word for
-            barrier.
+            Axovest is a full-stack stock trading platform designed and built
+            as a portfolio project. It brings a watchlist, holdings, positions
+            and orders into one focused dashboard.
           </p>
           <p>
-            Today, our disruptive pricing models and in-house technology have
-            made us the biggest stock broker in India.
-          </p>
-          <p>
-            Over 1+ Crore clients place millions of orders every day through our
-            powerful ecosystem of investment platforms, contributing over 15% of
-            all Indian retail trading volumes.
+            The name joins <em>axis</em> and <em>invest</em>: every good
+            decision pivots on a clear axis, and for an investor that axis is
+            their goals.
           </p>
         </div>
         <div className="col-6 p-5">
           <p>
-            In addition, we run a number of popular open online educational and
-            community initiatives to empower retail traders and investors.
+            Under the hood it is a React landing site, a React dashboard and a
+            Node.js and Express API backed by MongoDB, with secure
+            authentication and per-user data.
           </p>
           <p>
-            <a
-              href="https://rainmatter.com"
-              target="_blank"
-              rel="noreferrer"
-              style={{ textDecoration: "none" }}
-            >
-              Rainmatter
-            </a>
-            , our fintech fund and incubator, has invested in several fintech
-            startups with the goal of growing the Indian capital markets.
-          </p>
-          <p>
-            And yet, we are always up to something new every day. Catch up on
-            the latest updates on our blog or see what the media is saying about
-            us.
+            Axovest is a demonstration project. It does not connect to real
+            markets and cannot move real money.
           </p>
         </div>
       </div>

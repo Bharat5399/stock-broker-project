@@ -1,12 +1,27 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { api, goToDashboard, getErrorMessage } from "../../utils/api";
 
 function Signup() {
-  const [mobile, setMobile] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({ username: "", email: "", password: "" });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(e) {
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  async function handleSubmit(e) {
     e.preventDefault();
-    setSubmitted(true);
+    setError("");
+    setLoading(true);
+    try {
+      const { data } = await api.post("/api/auth/register", form);
+      goToDashboard(data.token);
+    } catch (err) {
+      setError(getErrorMessage(err));
+      setLoading(false);
+    }
   }
 
   return (
@@ -14,35 +29,73 @@ function Signup() {
       <div className="text-center mb-4">
         <h1 className="fs-3">Signup for free</h1>
         <p className="text-muted">
-          Signup for a Zerodha account online in less than 5 minutes
+          Create your account in less than a minute
         </p>
       </div>
 
-      {submitted ? (
-        <div className="alert alert-success text-center">
-          Thanks! We have received your mobile number: <b>{mobile}</b>. Our
-          team will contact you shortly.
+      {error && <div className="alert alert-danger">{error}</div>}
+
+      <form onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="username">
+            Username
+          </label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            className="form-control"
+            value={form.username}
+            onChange={handleChange}
+            autoComplete="username"
+            required
+          />
         </div>
-      ) : (
-        <form onSubmit={handleSubmit}>
-          <div className="mb-3">
-            <label className="form-label">Mobile Number</label>
-            <input
-              type="tel"
-              className="form-control"
-              placeholder="Enter your 10 digit mobile number"
-              value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
-              pattern="[0-9]{10}"
-              maxLength={10}
-              required
-            />
-          </div>
-          <button type="submit" className="btn btn-primary w-100 p-2">
-            Continue
-          </button>
-        </form>
-      )}
+        <div className="mb-3">
+          <label className="form-label" htmlFor="email">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            className="form-control"
+            value={form.email}
+            onChange={handleChange}
+            autoComplete="email"
+            required
+          />
+        </div>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="password">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            className="form-control"
+            value={form.password}
+            onChange={handleChange}
+            minLength={8}
+            maxLength={72}
+            autoComplete="new-password"
+            required
+          />
+          <div className="form-text">8 to 72 characters.</div>
+        </div>
+        <button
+          type="submit"
+          className="btn btn-primary w-100 p-2"
+          disabled={loading}
+        >
+          {loading ? "Creating account..." : "Create account"}
+        </button>
+      </form>
+
+      <p className="text-center text-muted mt-3">
+        Already have an account? <Link to="/login">Log in</Link>
+      </p>
     </div>
   );
 }

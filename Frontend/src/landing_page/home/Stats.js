@@ -6,45 +6,43 @@ function Stats() {
     <div className="container p-3">
       <div className="row p-5">
         <div className="col-6 p-5">
-          <h1 className="fs-2 mb-5">Trust with confidence</h1>
-          <h2 className="fs-4">Customer-first always</h2>
+          <h1 className="fs-2 mb-5">Built to be trusted</h1>
+          <h2 className="fs-4">Secure by design</h2>
           <p className="text-muted">
-            That's why 1.3+ crore customers trust Zerodha with ₹3.5+ lakh crores
-            worth of equity investments.
+            Passwords are hashed with bcrypt and every session uses a signed,
+            expiring JWT token. Nothing is stored in plain text.
           </p>
-          <h2 className="fs-4">No spam or gimmicks</h2>
+          <h2 className="fs-4">Your portfolio, only yours</h2>
           <p className="text-muted">
-            No gimmicks, spam, "gamification", or annoying push notifications.
-            High quality apps that you use at your pace, the way you like.
+            Every account sees only its own holdings, positions and orders. The
+            server checks who you are on every request.
           </p>
-          <h2 className="fs-4">The Zerodha universe</h2>
+          <h2 className="fs-4">Fast, focused interface</h2>
           <p className="text-muted">
-            Not just an app, but a whole ecosystem. Our investments in 30+
-            fintech startups offer you tailored services specific to your needs.
+            A React dashboard with no clutter: watchlist, holdings, positions
+            and orders, one click apart.
           </p>
-          <h2 className="fs-4">Do better with money</h2>
+          <h2 className="fs-4">Honest numbers</h2>
           <p className="text-muted">
-            With initiatives like Nudge and Kill Switch, we don't just
-            facilitate transactions, but actively help you do better with your
-            money.
+            Totals and P&amp;L are calculated from your data, never typed in by
+            hand.
           </p>
         </div>
         <div className="col-6 p-5">
-          <img src="https://zerodha.com/static/images/ecosystem.png" style={{ width: "90%" }} />
-          <div className="text-center">
-            <Link to="/product" className="mx-5" style={{ textDecoration: "none" }}>
-              Explore our products{" "}
-              <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
-            </Link>
-            <a
-              href="https://kite-demo.zerodha.com"
-              target="_blank"
-              rel="noreferrer"
+          <img
+            src="/brand/art/trust.svg"
+            alt="Shield showing secure login"
+            style={{ width: "90%" }}
+          />
+          <div className="text-center mt-3">
+            <Link
+              to="/product"
+              className="mx-5"
               style={{ textDecoration: "none" }}
             >
-              Try Kite demo{" "}
+              Explore the product{" "}
               <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
-            </a>
+            </Link>
           </div>
         </div>
       </div>
