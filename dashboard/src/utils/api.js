@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const TOKEN_KEY = "stocktrade_token";
+const TOKEN_KEY = "axovest_token";
 
 // Set these in dashboard/.env (see .env.example).
 const API_URL = process.env.REACT_APP_API_URL || "http://localhost:3002";
