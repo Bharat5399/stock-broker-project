@@ -19,7 +19,6 @@ const STOCKS = [
   { symbol: "ITC", base: 207.9 },
   { symbol: "ONGC", base: 116.8 },
   { symbol: "BHARTIARTL", base: 541.15 },
-  { symbol: "HUL", base: 2417.4 },
   { symbol: "HINDUNILVR", base: 2417.4 },
   { symbol: "M&M", base: 779.8 },
   { symbol: "TATAPOWER", base: 124.15 },
